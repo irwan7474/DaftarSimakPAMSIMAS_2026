@@ -1,0 +1,2302 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daftar Simak PAMSIMAS 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{
+  --ink:#0C2430; --muted:#5B7480; --paper:#F2F6F6; --card:#FFFFFF;
+  --line:#DCE7E8; --air:#0E7490; --air-deep:#0B5B71; --air-soft:#E0F1F4;
+  --ok:#177245; --ok-soft:#E2F1E8; --no:#B3382C; --no-soft:#F8E8E5;
+  --r:14px; --shadow:0 1px 2px rgba(12,36,48,.06),0 4px 14px rgba(12,36,48,.05);
+}
+*{box-sizing:border-box; -webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{margin:0; background:var(--paper); color:var(--ink);
+  font-family:'Plus Jakarta Sans',-apple-system,'Segoe UI',Roboto,sans-serif;
+  font-size:15px; line-height:1.5; padding-bottom:96px}
+button{font-family:inherit; cursor:pointer}
+input,textarea,select{font-family:inherit; font-size:15px; color:var(--ink)}
+:focus-visible{outline:2px solid var(--air); outline-offset:2px; border-radius:6px}
+
+/* ---------- header ---------- */
+header{position:sticky; top:0; z-index:40; background:linear-gradient(180deg,#0B5B71,#0E7490);
+  color:#fff; padding:14px 16px 12px; box-shadow:0 2px 12px rgba(11,91,113,.35)}
+.hwrap{max-width:860px; margin:0 auto}
+.eyebrow{font-size:11px; letter-spacing:.14em; font-weight:600; opacity:.85; text-transform:uppercase}
+h1{margin:2px 0 0; font-size:20px; font-weight:800; letter-spacing:-.01em}
+.subline{font-size:12px; opacity:.85; margin-top:2px}
+/* water level gauge — penanda khas */
+.gauge{margin-top:10px; display:flex; align-items:center; gap:10px}
+.tank{flex:1; height:12px; background:rgba(255,255,255,.22); border-radius:999px; overflow:hidden; position:relative}
+.level{height:100%; width:0%; border-radius:999px; position:relative;
+  background:linear-gradient(90deg,#67E8F9,#22B8CF 55%,#A5F3FC);
+  transition:width .5s cubic-bezier(.22,1,.36,1)}
+.level::after{content:""; position:absolute; right:-1px; top:-3px; width:18px; height:18px;
+  background:radial-gradient(circle at 35% 35%, #E0FBFF, #67E8F9 65%);
+  border-radius:50%; box-shadow:0 0 8px rgba(103,232,249,.8)}
+.level.zero::after{display:none}
+.gnum{font-weight:800; font-size:15px; min-width:88px; text-align:right; font-variant-numeric:tabular-nums}
+.gnum small{font-weight:600; font-size:10px; opacity:.8; display:block; letter-spacing:.06em}
+.statchips{display:flex; gap:6px; margin-top:8px; flex-wrap:wrap}
+.schip{font-size:11.5px; font-weight:600; padding:3px 10px; border-radius:999px;
+  background:rgba(255,255,255,.16); font-variant-numeric:tabular-nums}
+
+/* ---------- layout ---------- */
+main{max-width:860px; margin:0 auto; padding:14px 12px 20px}
+.tabs{display:flex; gap:8px; margin-bottom:12px}
+.tab{flex:1; border:1.5px solid var(--line); background:var(--card); border-radius:12px;
+  padding:10px 8px; font-weight:700; font-size:13.5px; color:var(--muted)}
+.tab.on{border-color:var(--air); color:var(--air-deep); background:var(--air-soft)}
+.card{background:var(--card); border:1px solid var(--line); border-radius:var(--r);
+  box-shadow:var(--shadow); margin-bottom:12px; overflow:hidden}
+.cardhead{display:flex; align-items:center; gap:10px; padding:12px 14px; width:100%;
+  background:none; border:0; text-align:left}
+.cardhead .cap{flex:1; font-weight:700; font-size:14px}
+.badge{width:30px; height:30px; border-radius:9px; background:var(--air-soft); color:var(--air-deep);
+  font-weight:800; display:flex; align-items:center; justify-content:center; font-size:14px; flex:none}
+.bobot{font-size:11px; font-weight:700; color:var(--air-deep); background:var(--air-soft);
+  padding:2px 8px; border-radius:999px; flex:none}
+.secprog{font-size:11px; color:var(--muted); font-weight:600; flex:none; font-variant-numeric:tabular-nums}
+.chev{flex:none; transition:transform .25s; color:var(--muted)}
+.open .chev{transform:rotate(180deg)}
+.cardbody{display:none; border-top:1px solid var(--line)}
+.open .cardbody{display:block}
+
+/* ---------- info form ---------- */
+.grid{display:grid; grid-template-columns:1fr 1fr; gap:10px; padding:14px}
+.grid .full{grid-column:1/-1}
+.fld label{display:block; font-size:11.5px; font-weight:700; color:var(--muted); margin-bottom:4px}
+.fld input,.fld textarea{width:100%; border:1.5px solid var(--line); border-radius:10px;
+  padding:9px 11px; background:#FBFDFD}
+.fld input:focus,.fld textarea:focus{border-color:var(--air); outline:none; background:#fff}
+.fld select{width:100%; border:1.5px solid var(--line); border-radius:10px; padding:9px 34px 9px 11px;
+  background:#FBFDFD url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8"><path d="M1 1l5 5 5-5" stroke="%235B7480" stroke-width="2" fill="none" stroke-linecap="round"/></svg>') no-repeat right 12px center;
+  -webkit-appearance:none; appearance:none}
+.fld select:focus{border-color:var(--air); outline:none; background-color:#fff}
+.fld input.lock{background:var(--air-soft); color:var(--air-deep); font-weight:700;
+  border-style:dashed; pointer-events:none}
+.groupcap{grid-column:1/-1; font-size:11px; font-weight:800; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--air-deep); border-bottom:1px dashed var(--line);
+  padding-bottom:4px; margin-top:4px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+
+/* ---------- checklist item ---------- */
+.item{padding:12px 14px; border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.itop{display:flex; gap:10px; align-items:flex-start}
+.ino{flex:none; width:22px; font-weight:800; color:var(--air-deep); font-size:13px; padding-top:1px}
+.ttl{flex:1; font-size:14px; font-weight:600}
+.ttl small{display:block; font-weight:500; color:var(--muted); font-size:12px; margin-top:1px}
+.nilai{flex:none; font-size:11.5px; font-weight:800; color:var(--air-deep);
+  font-variant-numeric:tabular-nums; padding-top:2px}
+.ctrl{display:flex; gap:14px; flex-wrap:wrap; margin:9px 0 0 32px}
+.cgroup{display:flex; align-items:center; gap:6px}
+.clab{font-size:10.5px; font-weight:700; color:var(--muted); letter-spacing:.04em; text-transform:uppercase}
+.seg{display:flex; border:1.5px solid var(--line); border-radius:999px; overflow:hidden; background:#fff}
+.seg button{border:0; background:none; padding:6px 13px; font-size:12.5px; font-weight:700; color:var(--muted); min-width:56px}
+.seg button+button{border-left:1.5px solid var(--line)}
+.seg button.ok{background:var(--ok); color:#fff}
+.seg button.no{background:var(--no); color:#fff}
+.ket{margin:8px 0 0 32px}
+.ket input{width:100%; border:0; border-bottom:1.5px dashed var(--line); background:none;
+  padding:4px 2px; font-size:13px}
+.ket input:focus{outline:none; border-bottom-color:var(--air); border-bottom-style:solid}
+/* ---------- lampiran ---------- */
+.attblock{margin:9px 0 0 32px}
+.attrow{display:flex; align-items:center; gap:8px}
+.abtn{background:var(--air-soft); border:0; border-radius:999px; color:var(--air-deep);
+  font-weight:700; font-size:11.5px; padding:5px 12px}
+.thumbs{display:flex; flex-wrap:wrap; gap:10px; margin-top:9px}
+.thumb{width:58px; height:58px; border-radius:10px; background-size:cover; background-position:center;
+  position:relative; border:1px solid var(--line); cursor:pointer}
+.fchip{display:flex; align-items:center; background:#FBFDFD; border:1px solid var(--line);
+  border-radius:10px; padding:7px 9px; position:relative; font-size:11.5px; cursor:pointer}
+.fname{overflow:hidden; text-overflow:ellipsis; white-space:nowrap; max-width:130px}
+.adot,.adel{position:absolute; top:-7px; width:18px; height:18px; border-radius:50%; border:2px solid #fff;
+  color:#fff; font-size:10px; font-weight:800; display:flex; align-items:center; justify-content:center; padding:0}
+.adot{left:-7px}
+.adel{right:-7px; background:var(--ink); font-size:11px}
+.st-pending{background:#B45309}.st-sending{background:var(--air)}.st-ok{background:var(--ok)}.st-err{background:var(--no)}
+.divider{padding:8px 14px; font-size:11px; font-weight:800; letter-spacing:.1em;
+  text-transform:uppercase; color:var(--air-deep); background:var(--air-soft)}
+
+/* ---------- sub docs ---------- */
+.subtgl{margin:8px 0 0 32px; background:none; border:0; color:var(--air-deep);
+  font-size:12px; font-weight:700; padding:0; display:flex; align-items:center; gap:6px}
+.subwrap{display:none; margin:8px 0 0 32px; border-left:2px solid var(--air-soft); padding-left:10px}
+.subwrap.show{display:block}
+.sub{display:flex; gap:8px; align-items:flex-start; padding:6px 0; border-bottom:1px dashed var(--line)}
+.sub:last-child{border-bottom:0}
+.skode{flex:none; width:26px; font-weight:700; font-size:12px; color:var(--muted); padding-top:5px}
+.sdesc{flex:1; font-size:12.5px; padding-top:4px}
+.sdesc small{display:block; color:var(--muted); font-size:11px}
+.sub .seg button{padding:4px 9px; min-width:44px; font-size:11.5px}
+.allbtn{background:none; border:1px solid var(--line); border-radius:999px; color:var(--ok);
+  font-size:11px; font-weight:700; padding:3px 10px; margin-left:auto}
+
+/* ---------- bottom bar ---------- */
+.bar{position:fixed; left:0; right:0; bottom:0; z-index:40;
+  background:rgba(255,255,255,.92); backdrop-filter:blur(10px);
+  border-top:1px solid var(--line); padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.barwrap{max-width:860px; margin:0 auto; display:flex; gap:8px}
+.btn{border:0; border-radius:12px; padding:12px 14px; font-weight:800; font-size:13.5px}
+.btn.primary{flex:1; background:linear-gradient(135deg,#0E7490,#0B5B71); color:#fff;
+  box-shadow:0 4px 14px rgba(14,116,144,.35)}
+.btn.ghost{background:var(--card); border:1.5px solid var(--line); color:var(--air-deep)}
+.btn:disabled{opacity:.6}
+
+/* ---------- modal & toast ---------- */
+.overlay{display:none; position:fixed; inset:0; z-index:60; background:rgba(12,36,48,.5);
+  align-items:flex-end; justify-content:center}
+.overlay.show{display:flex}
+.sheet{background:var(--card); width:100%; max-width:640px; max-height:88vh; overflow:auto;
+  border-radius:20px 20px 0 0; padding:18px 16px 28px}
+@media(min-width:700px){.overlay{align-items:center}.sheet{border-radius:20px}}
+.sheet h2{margin:0 0 4px; font-size:17px}
+.sheet h3{font-size:13px; margin:16px 0 6px; color:var(--air-deep)}
+.sheet p,.sheet li{font-size:13px; color:#33505C}
+.sheet ol{padding-left:20px; margin:6px 0}
+.sheet li{margin-bottom:6px}
+.urlrow{display:flex; gap:8px; margin-top:6px}
+.urlrow input{flex:1; border:1.5px solid var(--line); border-radius:10px; padding:10px 12px; font-size:12.5px}
+pre{background:#0C2430; color:#C9E8EF; font-size:11px; line-height:1.55; border-radius:12px;
+  padding:12px; overflow:auto; max-height:240px}
+.copybtn{background:var(--air-soft); border:0; color:var(--air-deep); font-weight:700;
+  font-size:12px; border-radius:8px; padding:7px 12px; margin:6px 0 2px}
+.closex{position:sticky; top:0; float:right; background:var(--paper); border:0; width:32px; height:32px;
+  border-radius:50%; font-size:15px; font-weight:800; color:var(--muted)}
+.note{background:#FFF7E8; border:1px solid #F1DFB8; border-radius:10px; padding:9px 11px;
+  font-size:12px; color:#7A5A18; margin-top:8px}
+#toast{position:fixed; left:50%; bottom:92px; transform:translateX(-50%) translateY(20px);
+  background:var(--ink); color:#fff; padding:11px 18px; border-radius:12px; font-size:13px;
+  font-weight:600; opacity:0; pointer-events:none; transition:all .3s; z-index:70; max-width:88vw; text-align:center}
+#toast.show{opacity:1; transform:translateX(-50%) translateY(0)}
+#printArea{display:none}
+@media print{
+  body>*{display:none !important}
+  body{background:#fff; padding:0}
+  #printArea{display:block !important; font-size:11px}
+  #printArea h1{font-size:15px; margin:0}
+  #printArea table{width:100%; border-collapse:collapse; margin-top:8px}
+  #printArea th,#printArea td{border:1px solid #999; padding:3px 5px; vertical-align:top; font-size:9.5px}
+  #printArea th{background:#EAF4F6}
+  .psec td{background:#F2F6F6; font-weight:700}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="eyebrow">Pengendalian Pelaksanaan &middot; PPK Air Minum <span style="opacity:.55">&middot; v2.2</span></div>
+    <h1>Daftar Simak PAMSIMAS 2026</h1>
+    <div class="subline" id="subline"></div>
+    <div class="gauge">
+      <div class="tank"><div class="level zero" id="level"></div></div>
+      <div class="gnum"><span id="pctNum">0%</span><small>KELENGKAPAN DOK.</small></div>
+    </div>
+    <div class="statchips">
+      <span class="schip">Nilai: <b id="cNilai">0,00</b></span>
+      <span class="schip">Ada: <b id="cAda">0</b></span>
+      <span class="schip">Tidak: <b id="cTidak">0</b></span>
+      <span class="schip">Belum dicek: <b id="cBelum">0</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div id="content"></div>
+</main>
+
+<div class="bar">
+  <div class="barwrap">
+    <button class="btn primary" id="btnDrive">&#128190; Simpan ke Drive</button>
+    <button class="btn ghost" id="btnXlsx" title="Download Excel">&#11015; Excel</button>
+    <button class="btn ghost" id="btnPdf" title="Cetak / PDF">&#128424;</button>
+    <button class="btn ghost" id="btnSet" title="Pengaturan Google Drive">&#9881;</button>
+  </div>
+</div>
+
+<div class="overlay" id="modal">
+  <div class="sheet">
+    <button class="closex" id="btnClose">&#10005;</button>
+    <h2>&#9881; Hubungkan ke Google Drive</h2>
+    <p>Sekali setup (&plusmn;5 menit) di akun <b>Irwan7474@gmail.com</b>. Setelah itu setiap klik
+    <b>Simpan ke Drive</b>, file Excel otomatis masuk ke folder
+    <b>&ldquo;Daftar Simak PAMSIMAS 2026&rdquo;</b> &mdash; folder dibuat otomatis saat pertama kali dipakai.</p>
+
+    <h3>Langkah 1 &mdash; Salin kode di bawah</h3>
+    <button class="copybtn" id="btnCopyGs">&#128203; Salin kode Apps Script</button>
+    <pre id="gsCode"></pre>
+
+    <h3>Langkah 2 &mdash; Pasang di Google</h3>
+    <ol>
+      <li>Buka <b>script.google.com</b> (pastikan login <b>Irwan7474@gmail.com</b>) &rarr; <b>Proyek baru</b>.</li>
+      <li>Hapus semua isi editor, <b>paste</b> kode tadi, lalu simpan (&#8984;S). Beri nama proyek, mis. <i>Simak PAMSIMAS 2026</i>.</li>
+      <li>Di baris <b>KATA_SANDI</b>, ganti tulisan <b>GANTI-INI</b> dengan kata sandi tim buatan sendiri (contoh: <i>ppkair-2026</i>). Bagikan ke tim lewat WA/Telegram.</li>
+      <li>Klik <b>Deploy &rarr; New deployment</b> &rarr; ikon gerigi &rarr; pilih <b>Web app</b>.</li>
+      <li>Isi: <b>Execute as: Me</b> &middot; <b>Who has access: Anyone</b> &rarr; <b>Deploy</b>.</li>
+      <li>Saat diminta izin: <b>Authorize</b> &rarr; pilih akun &rarr; jika muncul &ldquo;Google hasn&rsquo;t verified this app&rdquo;, klik <b>Advanced &rarr; Go to &hellip; (unsafe)</b> &rarr; <b>Allow</b>. Ini normal karena script buatan sendiri di akun sendiri.</li>
+      <li><b>Salin Web app URL</b> (berakhiran <code>/exec</code>) dan tempel di bawah.</li>
+    </ol>
+
+    <div class="note" style="background:#EAF6F8;border-color:#BFE2E9;color:#0B5B71"><b>Sudah pernah pasang versi lama?</b>
+    Buka proyek lamanya &rarr; ganti seluruh kode dengan yang baru &rarr; <b>Deploy &rarr; Manage deployments &rarr;
+    ikon pensil &rarr; Version: New version &rarr; Deploy</b>. URL tetap sama, tidak perlu setting ulang.</div>
+
+    <h3>Langkah 3 &mdash; Tempel URL &amp; Kata Sandi Tim</h3>
+    <div class="urlrow">
+      <input type="url" id="gasUrl" placeholder="https://script.google.com/macros/s/..../exec">
+    </div>
+    <div class="urlrow" style="margin-top:8px">
+      <input type="text" id="gasKey" placeholder="Kata Sandi Tim (samakan dengan KATA_SANDI di script)">
+      <button class="copybtn" id="btnSaveUrl">Simpan</button>
+    </div>
+    <button class="copybtn" id="btnTest" style="margin-top:10px">&#128268; Tes koneksi (buka di tab baru)</button>
+    <div class="note">Kalau file ini dibuka di dalam Claude, tombol Simpan ke Drive bisa terblokir oleh
+    keamanan browser. <b>Download dulu file HTML-nya, lalu buka langsung di Chrome/Safari</b> (dobel-klik di Mac,
+    atau simpan ke Files di iPhone) &mdash; dari situ semuanya jalan normal, termasuk simpan draft otomatis.</div>
+  </div>
+</div>
+
+<input type="file" id="fileInp" multiple hidden accept="image/*,.pdf,.doc,.docx,.xls,.xlsx,.zip,.dwg,.kml,.kmz">
+<input type="file" id="camInp" hidden accept="image/*" capture="environment">
+<div id="toast"></div>
+<div id="printArea"></div>
+<script>
+/* ============ DATA ============ */
+const DATA = {
+ "sheets": [
+  {
+   "id": "swakelola",
+   "tab": "PAMSIMAS (Swakelola)",
+   "title": "DAFTAR SIMAK PENGENDALIAN PELAKSANAAN PEKERJAAN KONSTRUKSI",
+   "subtitle": "Dokumen-dokumen yang menjadi tanggung jawab PPK dalam Pelaksanaan Pengadaan Jasa Konstruksi",
+   "dasar": "(Berdasarkan: a. Peraturan LKPP 12/2021 tentang Pedoman Pelaksanaan Pengadaan Barang/Jasa Pemerintah Melalui Penyedia; b. Peraturan Menteri PUPR 10/2021 tentang Pedoman Sistem Manajemen Keselamatan Konstruksi)",
+   "info": [
+    {
+     "type": "field",
+     "key": "f5",
+     "label": "Satker"
+    },
+    {
+     "type": "field",
+     "key": "f6",
+     "label": "PPK"
+    },
+    {
+     "type": "field",
+     "key": "f7",
+     "label": "NIP"
+    },
+    {
+     "type": "group",
+     "label": "Data Pekerjaan Konstruksi"
+    },
+    {
+     "type": "field",
+     "key": "f9",
+     "label": "Nama Kegiatan"
+    },
+    {
+     "type": "field",
+     "key": "f10",
+     "label": "Nomor Kontrak Swakelola"
+    },
+    {
+     "type": "field",
+     "key": "f11",
+     "label": "Alokasi Dana"
+    },
+    {
+     "type": "field",
+     "key": "f12",
+     "label": "BPM"
+    },
+    {
+     "type": "field",
+     "key": "f13",
+     "label": "BO max. 4% BPM Swadaya Masyarakat"
+    },
+    {
+     "type": "field",
+     "key": "f14",
+     "label": "Lingkup Pekerjaan"
+    },
+    {
+     "type": "field",
+     "key": "f15",
+     "label": "Waktu Pelaksanaan"
+    },
+    {
+     "type": "field",
+     "key": "f16",
+     "label": "Lokasi"
+    },
+    {
+     "type": "field",
+     "key": "f17",
+     "label": "Pelaksana"
+    },
+    {
+     "type": "field",
+     "key": "f18",
+     "label": "Tipe Swakelola"
+    },
+    {
+     "type": "field",
+     "key": "f19",
+     "label": "Tahapan Pekerjaan"
+    },
+    {
+     "type": "field",
+     "key": "f20",
+     "label": "Tanggal Pemeriksaan"
+    }
+   ],
+   "sections": [
+    {
+     "kode": "A",
+     "title": "TAHAP PENETAPAN LOKASI",
+     "bobot": 0.05,
+     "items": [
+      {
+       "no": "1",
+       "title": "Usulan Lokasi Pamsimas",
+       "bentuk": "",
+       "bobot": 0.3,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat penyampaian usulan kegiatan infrastruktur berbasis masyarakat (KIBM)",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Surat pernyataan minat dan kesediaan menerima Barang/Infrastruktur Kegiatan Pamsimas dari Kepala Daerah",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Surat penyampaian usulan lokasi dilengkapi dengan daftar usulan lokasi",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Surat pernyataan minat dan kesediaan menerima Barang/Infrastruktur Kegiatan Pamsimas dari Kepala Desa",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "2",
+       "title": "Verifikasi Kesesuaian Administrasi Usulan",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "3",
+       "title": "Verifikasi Data Dukung",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "4",
+       "title": "Verifikasi Data Teknis",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "5",
+       "title": "Validasi terhadap hasil verifikasi data teknis",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "6",
+       "title": "Penyusunan usulan penetapan lokasi kegiatan pamsimas",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "7",
+       "title": "Telaah kesesuaian lokasi usulan kegiatan pamsimas dengan kebijakan dan sasaran program IBM Cipta Karya",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "8",
+       "title": "Surat Keputusan Penetapan Lokasi Awal dan Perubahan (jika ada) Kegiatan PAMSIMAS",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "B",
+     "title": "TAHAP PERENCANAAN",
+     "bobot": 0.15,
+     "items": [
+      {
+       "no": "1",
+       "title": "Sosialisasi desa",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      },
+      {
+       "no": "2",
+       "title": "Pembentukan kelompok masyarakat (pokmas) & KPSPAM",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "SK penetapan Kelompok masyarakat pelaksanaan pamsimas",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "SK kepala desa tentang pengurus SPAM tingkat desa (KPSPAM), jika ada.",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "3",
+       "title": "Identifikasi masalah dan analisis situasi (IMAS)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "4",
+       "title": "Pemilihan opsi sarana & kegiatan",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "5",
+       "title": "Uji kualitas air pra konstruksi",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "6",
+       "title": "Penyusunan rencana kerja masyarakat (RKM)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "7",
+       "title": "Spesifikasi Teknis",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "8",
+       "title": "Rencana Anggaran Biaya",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "9",
+       "title": "Pleno rencana kerja masyarakat",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "10",
+       "title": "Evaluasi RKM",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "11",
+       "title": "Pengesahan rencana kerja masyarakat oleh Balai PBPK",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "C",
+     "title": "TAHAP PELAKSANAAN PEKERJAAN",
+     "bobot": 0.7,
+     "items": [
+      {
+       "no": "1",
+       "title": "Persiapan mobilisasi In-cash dan atau In-Kind serta pembentukan rekening pokmas",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      },
+      {
+       "no": "2",
+       "title": "SK Penerima BPM",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      },
+      {
+       "no": "3",
+       "title": "Penandatanganan Perjanjian Kontrak Swakelola (PKS)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Berkas Perjanjian Kontrak Swakelola",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Surat Pernyataan kesediaan sebagai pelaksanaan Swakelola",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Rencana Kontribusi Masyarakat",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Rencana Kerja Masyarakat (RKM)",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Daftar pemaketan untuk kegiatan pengadaan barang/jasa",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Perjanjian Kontrak Swakelola (PKS)",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "4",
+       "title": "Pencairan dana untuk pelaksanaan pekerjaan BPM Tahap I",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Berita acara pembayaran (BAP) Tahap I",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Rencana Penggunaan Dana (RPD) Tahap I",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Kuitansi Tahap I bukti penerimaan uang yang ditandatangani oleh Ketua Pokmas dan disahkan oleh PPK Air Minum",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Surat Pernyataan Tanggung Jawab Mutlak (SPTJM)",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Surat Keputusan tentang pelaksanaan swakelola",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "surat permohonan pembayaran dari pokmas",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "5",
+       "title": "Pencairan dana untuk pelaksanaan pekerjaan BPM Tahap II",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "SK Kepala desa tentang pengukuhan KPSPAM",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Berita acara pembayaran (BAP) Tahap II",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Rencana Penggunaan Dana (RPD) Tahap II",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Kuitansi Tahap II bukti penerimaan uang yang ditandatangani oleh Ketua Pokmas dan disahkan oleh PPK Air Minum",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Laporan Penggunaan Dana Tahap I",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Surat Pernyataan Tanggung Jawab Belanja I (SPTJB I)",
+         "bentuk": ""
+        },
+        {
+         "kode": "g",
+         "desc": "Laporan Kemajuan Penyelesaian Pekerjaan dengan Progres Fisik minimal 50%",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "6",
+       "title": "Pelatihan Tingkat Masyarakat",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      },
+      {
+       "no": "7",
+       "title": "Pembangunan Sarana Air Minum",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Pelatihan Teknis",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Penyediaan Lahan yang akan digunakan",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Mutual check 0%",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Jadwal Pelaksanaan terperinci",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "8",
+       "title": "Uji Kualitas Air Pasca Konstruksi",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "9",
+       "title": "Promosi Kesehatan",
+       "bentuk": "",
+       "bobot": 0.05,
+       "subs": []
+      },
+      {
+       "no": "10",
+       "title": "Pemeriksaan Kelengkapan Dokumen",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Tanda Terima Kontribusi In-Cash",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Buku Bantu Penggunaan BPM",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Buku In-Kind",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Buku Material",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "SK Kepala desa tentang pengukuhan KPSPAM",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Berita acara pembayaran (BAP) Tahap II",
+         "bentuk": ""
+        },
+        {
+         "kode": "g",
+         "desc": "Rencana Penggunaan Dana (RPD) Tahap II",
+         "bentuk": ""
+        },
+        {
+         "kode": "h",
+         "desc": "Kuitansi Tahap II bukti penerimaan uang yang ditandatangani oleh Ketua Pokmas dan disahkan oleh PPK Air Minum",
+         "bentuk": ""
+        },
+        {
+         "kode": "i",
+         "desc": "Laporan Penggunaan Dana Tahap I",
+         "bentuk": ""
+        },
+        {
+         "kode": "j",
+         "desc": "Surat Pernyataan Tanggung Jawab Belanja I (SPTJB I)",
+         "bentuk": ""
+        },
+        {
+         "kode": "k",
+         "desc": "Laporan Kemajuan Penyelesaian Pekerjaan dengan Progres Fisik minimal 50%",
+         "bentuk": ""
+        },
+        {
+         "kode": "l",
+         "desc": "Dokumen Pengadaan Barang dan Jasa",
+         "bentuk": ""
+        },
+        {
+         "kode": "l.1",
+         "desc": "Dokumen Penawaran dilengkapi semua persyaratan yang diminta dalam surat permintaan penawaran",
+         "bentuk": ""
+        },
+        {
+         "kode": "l.2",
+         "desc": "Evaluasi Teknis",
+         "bentuk": ""
+        },
+        {
+         "kode": "m",
+         "desc": "Dokumen Tahap Pelaksanaan",
+         "bentuk": ""
+        },
+        {
+         "kode": "m.1",
+         "desc": "Laporan penyelesaian pelaksanaan kegiatan (LP2K)",
+         "bentuk": ""
+        },
+        {
+         "kode": "m.2",
+         "desc": "Surat permohonan pelaksanaan uji coba Sistem dengan melampirkan Berita Acara Pemeriksaan Hasil Pekerjaan dan Checklist Pemeriksaan Penyelesaian Kegiatan dan Kualitas Pekerjaan Infrastruktur Air Minum",
+         "bentuk": ""
+        },
+        {
+         "kode": "m.3",
+         "desc": "Realisasi Kegiatan (Laporan Pemeriksaan Hasil Pekerjaan berupa Checklist sarana yang sudah dibangun beserta volumenya) dan Biaya",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "11",
+       "title": "Laporan Perhitungan Dana BPM",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "12",
+       "title": "Uji Coba Sistem",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "D",
+     "title": "PENYELESAIAN PEKERJAAN / PASCA PELAKSANAAN",
+     "bobot": 0.1,
+     "items": [
+      {
+       "no": "1",
+       "title": "Serah Terima Pekerjaan dari Kelompok Masyarakat ke PPK Air Minum",
+       "bentuk": "",
+       "bobot": 0.25,
+       "subs": []
+      },
+      {
+       "no": "2",
+       "title": "Serah Terima Hasil Pekerjaan dari PPK ke Kepala Satker Pelaksanaan Cipta Karya",
+       "bentuk": "",
+       "bobot": 0.25,
+       "subs": []
+      },
+      {
+       "no": "3",
+       "title": "Serah Terima Infrastruktur Air Minum dari Kepala Satker kepada Pemerintah Desa",
+       "bentuk": "",
+       "bobot": 0.25,
+       "subs": []
+      },
+      {
+       "no": "4",
+       "title": "Serah Terima Pengelolaan Kepada KPSPAM dari Pemerintah Desa",
+       "bentuk": "",
+       "bobot": 0.25,
+       "subs": []
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "konsultan",
+   "tab": "Pendamping FM/AAK",
+   "title": "DAFTAR SIMAK PENGENDALIAN PENDAMPING FM/AAK",
+   "subtitle": "Dokumen-dokumen yang menjadi tanggung jawab PPK dalam Pelaksanaan Pengadaan Jasa Konstruksi",
+   "dasar": "(Berdasarkan: a. Peraturan LKPP 12/2021 tentang Pedoman Pelaksanaan Pengadaan Barang/Jasa Pemerintah Melalui Penyedia; b. Peraturan Menteri PUPR 10/2021 tentang Pedoman Sistem Manajemen Keselamatan Konstruksi)",
+   "info": [
+    {
+     "type": "field",
+     "key": "f5",
+     "label": "Satker"
+    },
+    {
+     "type": "field",
+     "key": "f6",
+     "label": "PPK"
+    },
+    {
+     "type": "field",
+     "key": "f7",
+     "label": "NIP"
+    },
+    {
+     "type": "group",
+     "label": "Data Pekerjaan Konstruksi"
+    },
+    {
+     "type": "field",
+     "key": "f9",
+     "label": "Nama Paket"
+    },
+    {
+     "type": "field",
+     "key": "f10",
+     "label": "Tahun Anggaran"
+    },
+    {
+     "type": "field",
+     "key": "f11",
+     "label": "POKMAS"
+    },
+    {
+     "type": "field",
+     "key": "f12",
+     "label": "Nomor Kontrak"
+    },
+    {
+     "type": "field",
+     "key": "f13",
+     "label": "Add Kontrak (apabila ada)"
+    },
+    {
+     "type": "field",
+     "key": "f14",
+     "label": "Nilai Kontrak"
+    },
+    {
+     "type": "field",
+     "key": "f16",
+     "label": "Tahapan Pekerjaan"
+    },
+    {
+     "type": "field",
+     "key": "f17",
+     "label": "Tanggal Pemeriksaan"
+    }
+   ],
+   "sections": [
+    {
+     "kode": "A",
+     "title": "PERSIAPAN PENGADAAN",
+     "bobot": 0.05,
+     "items": [
+      {
+       "no": "1",
+       "title": "Penyiapan Dokumen Pengadaan",
+       "bentuk": "",
+       "bobot": 0.6,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Penetapan KAK",
+         "bentuk": "KAK"
+        },
+        {
+         "kode": "b",
+         "desc": "Penyusunan dan penetapan HPS",
+         "bentuk": "- HPS dengan ttd PPK"
+        },
+        {
+         "kode": "c",
+         "desc": "Penyusunan dan penetapan rancangan kontrak",
+         "bentuk": "- Rancangan Kontrak"
+        },
+        {
+         "kode": "d",
+         "desc": "Penetapan DED (detailed engineering design)",
+         "bentuk": "- Dokumen DED"
+        },
+        {
+         "kode": "e",
+         "desc": "Penetapan uang muka, jaminan uang muka, jaminan pelaksanaan, jaminan pemeliharaan, sertifikat garansi, dan/atau penyesuaian harga",
+         "bentuk": "Dokumen Pemilihan"
+        },
+        {
+         "kode": "f",
+         "desc": "Identifikasi apakah barang/jasa yang akan diadakan termasuk pengadaan langsung, atau termasuk pengadaan khusus;",
+         "bentuk": "- Berita Acara - Dokumen Pemilihan"
+        },
+        {
+         "kode": "g",
+         "desc": "Reviu terhadap dokumen perencanaan pengadaan terkait kewajiban kandungan produk dalam negeri paling sedikit 40%",
+         "bentuk": "Berita Acara"
+        }
+       ]
+      },
+      {
+       "no": "2",
+       "title": "Surat permintaan pemilihan Penyedia dari PPK kepada Kepala UKPBJ/Pejabat Pengadaan",
+       "bentuk": "Surat Permintaan Pemilihan Penyedia berttd PPK",
+       "bobot": 0.4,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "B",
+     "title": "PERSIAPAN PELAKSANAAN PEKERJAAN",
+     "bobot": 0.15,
+     "items": [
+      {
+       "no": "1",
+       "title": "Dokumen Penawaran",
+       "bentuk": "",
+       "bobot": null,
+       "subs": []
+      },
+      {
+       "no": "2",
+       "title": "Persiapan Pelaksanaan Kontrak",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Berita Acara Hasil Pemilihan",
+         "bentuk": "BAHP"
+        },
+        {
+         "kode": "b",
+         "desc": "Reviu Hasil Pemilihan oleh PPK",
+         "bentuk": "Berita Acara / Surat"
+        },
+        {
+         "kode": "c",
+         "desc": "Penetapan SPPBJ",
+         "bentuk": "SPPBJ"
+        }
+       ]
+      },
+      {
+       "no": "3",
+       "title": "Rapat Persiapan Penandatanganan Kontrak",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Undangan Rapat",
+         "bentuk": "Undangan dittd oleh PPK"
+        },
+        {
+         "kode": "b",
+         "desc": "Berita Acara Pembahasan",
+         "bentuk": "BA dittd oleh PPK & Pihak Penyedia"
+        },
+        {
+         "kode": "c",
+         "desc": "Pakta Komitmen Keselamatan Konstruksi",
+         "bentuk": "Pakta Komitmen dittd oleh Pihak Penyedia"
+        }
+       ]
+      },
+      {
+       "no": "4",
+       "title": "Penandatanganan Kontrak",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Naskah kontrak (SSUK dan SSKK)",
+         "bentuk": "Dokumen Kontrak"
+        },
+        {
+         "kode": "b",
+         "desc": "Gambar Desain/Kontrak",
+         "bentuk": "Gambar Desain"
+        },
+        {
+         "kode": "c",
+         "desc": "Spesifikasi Teknis",
+         "bentuk": "Spesifikasi Teknis"
+        },
+        {
+         "kode": "d",
+         "desc": "RAB",
+         "bentuk": "RAB"
+        },
+        {
+         "kode": "e",
+         "desc": "Jaminan Pelaksanaan",
+         "bentuk": "Jaminan Pelaksanaan"
+        },
+        {
+         "kode": "f",
+         "desc": "Daftar Personil Managerial",
+         "bentuk": ""
+        },
+        {
+         "kode": "g",
+         "desc": "Daftar Peralatan",
+         "bentuk": ""
+        },
+        {
+         "kode": "h",
+         "desc": "Daftar Harga Timpang (jika ada)",
+         "bentuk": ""
+        },
+        {
+         "kode": "i",
+         "desc": "Subpenyedia (jika ada)",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "5",
+       "title": "Pembentukan Tim Pelaksana Lapangan",
+       "bentuk": "SK Direksi Lapangan/Teknis",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "6",
+       "title": "Penyerahan Lokasi Kerja",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Undangan Peninjauan Lapangan Bersama",
+         "bentuk": "Undangan dittd oleh PPK"
+        },
+        {
+         "kode": "b",
+         "desc": "BA Serah Terima Lapangan",
+         "bentuk": "BA Serah Terima Lapangan"
+        }
+       ]
+      },
+      {
+       "no": "7",
+       "title": "Surat Perintah Mulai Kerja (SPMK)",
+       "bentuk": "SPMK",
+       "bobot": 0.1,
+       "subs": []
+      },
+      {
+       "no": "8",
+       "title": "Rapat Persiapan Pelaksanaan Kontrak (PCM)",
+       "bentuk": "",
+       "bobot": 0.2,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "BA Persiapan Pelaksanaan Kontrak",
+         "bentuk": "BA Persiapan dittd PPK & Pihak Penyedia"
+        },
+        {
+         "kode": "b",
+         "desc": "Struktur Organisasi Proyek",
+         "bentuk": "Struktur Organisasi"
+        },
+        {
+         "kode": "c",
+         "desc": "Jadwal Pelaksanaan Pekerjaan (disepakati bersama)",
+         "bentuk": "Jadwal Pelaksanaan dittd oleh PPK & Pihak Penyedia"
+        },
+        {
+         "kode": "d",
+         "desc": "Jadwal Mobilisasi (personel inti, peralatan dan material)",
+         "bentuk": "Jadwal Mobilisasi"
+        },
+        {
+         "kode": "e",
+         "desc": "Rencana Keselamatan Konstruksi (RKK)",
+         "bentuk": "RKK"
+        },
+        {
+         "kode": "f",
+         "desc": "Penyusunan Rencana Mutu Pekerjaan Konstruksi (RMPK)",
+         "bentuk": "RMPK"
+        },
+        {
+         "kode": "g",
+         "desc": "Rencana Kerja Pengelolaan dan Pemantauan Lingkungan",
+         "bentuk": "RKPPL"
+        },
+        {
+         "kode": "h",
+         "desc": "Rencana Manajemen Lalu Lintas Pekerjaan (RMLLP-Jika ada)",
+         "bentuk": "RMLLP"
+        },
+        {
+         "kode": "i",
+         "desc": "Jadwal/Rencana Pemeriksaan Bersama kesesuaian Kontrak",
+         "bentuk": "Jadwal Pemeriksaan Bersama"
+        }
+       ]
+      },
+      {
+       "no": "9",
+       "title": "Pembayaran Uang Muka",
+       "bentuk": "Surat Permohonan Uang Muka",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Permohonan Uang Muka beserta rencana penggunaannya",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Jaminan Uang Muka",
+         "bentuk": "Jaminan Uang Muka"
+        },
+        {
+         "kode": "c",
+         "desc": "Bukti pembayaran uang muka",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "10",
+       "title": "Mobilisasi",
+       "bentuk": "BA Mobilisasi",
+       "bobot": 0.1,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "C",
+     "title": "PELAKSANAAN PEKERJAAN",
+     "bobot": 0.7,
+     "items": [
+      {
+       "no": "1",
+       "title": "Pemeriksaan Bersama Awal (MC-0)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Hasil Pemeriksaan Bersama (MC 0)",
+         "bentuk": "BA MC-0"
+        },
+        {
+         "kode": "b",
+         "desc": "Back Up data Quantity MC 0",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Gambar Kerja (Shop Drawing)",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Adendum Kontrak (jika terjadi perubahan dari desain awal)",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "2",
+       "title": "Perubahan Kontrak (Tiap Addendum)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Addendum Kontrak",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Justifikasi Teknis (analisa perubahan)",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Gambar desain perubahan/perubahan baru",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Back Up perhitungan volume perubahan/perubahan baru",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "HPS perubahan/pekerjaan baru",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Negosiasi harga untuk pekerjaan baru, harga timpang",
+         "bentuk": ""
+        },
+        {
+         "kode": "h",
+         "desc": "Perpanjangan atau penambahan nilai jaminan pelaksanaan",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "3",
+       "title": "Pengendalian Pekerjaan",
+       "bentuk": "",
+       "bobot": 0.2,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Permohonan Izin Memulai Pekerjaan (Request of Work)",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Persetujuan Material",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Persetujuan Gambar Kerja",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Pemeriksaan Material on Site",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Permintaan/Persetujuan Pengujian Mutu dan/atau Volume",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Laporan Harian",
+         "bentuk": ""
+        },
+        {
+         "kode": "g",
+         "desc": "Laporan Mingguan",
+         "bentuk": ""
+        },
+        {
+         "kode": "h",
+         "desc": "Laporan Bulanan",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "4",
+       "title": "Pembayaran Prestasi Pekerjaan (Tiap Termin)",
+       "bentuk": "",
+       "bobot": 0.4,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Permintaan Pembayaran",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Back Up data Quantity per termin",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Back Up data Quality per termin (design mix formula/DMF, Job Mix Formula/JMF dan hasil Uji Mutu lainnya) sesuai Spesifikasi Teknis",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Bukti pembayaran ke Subpenyedia jasa/vendor",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Berita Acara Pemeriksaan Bersama (Opname)",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Bukti pembayaran ke Penyedia",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "5",
+       "title": "Serah Terima Pertama (PHO)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Permohonan PHO",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Peryataan pekerjaan selesai 100% beserta daftar cacat yg sdh diperbaiki",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Permintaan Pembayaran",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Foto-foto pelaksanaan setiap pekerjaan (0%, 50%, 100%)",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "As Built Drawing (ABD)",
+         "bentuk": ""
+        },
+        {
+         "kode": "f",
+         "desc": "Back Up data Quantity Final",
+         "bentuk": ""
+        },
+        {
+         "kode": "g",
+         "desc": "Back Up data Quality Final",
+         "bentuk": ""
+        },
+        {
+         "kode": "h",
+         "desc": "BA Uji Fungsi / Komisioning",
+         "bentuk": ""
+        },
+        {
+         "kode": "i",
+         "desc": "BA PHO",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "6",
+       "title": "Pembayaran Akhir Pekerjaan (Pembayaran Termin/MC 100%)",
+       "bentuk": "",
+       "bobot": 0.1,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Permintaan Pembayaran",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Bukti pembayaran ke Subpenyedia jasa/vendor",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "BA PHO",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Jaminan Pemeliharaan",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "type": "divider",
+       "title": "Kondisi Khusus"
+      },
+      {
+       "no": "7",
+       "title": "Penanganan Kontrak Kritis (Show Cause Meeting/SCM)",
+       "bentuk": "",
+       "bobot": null,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Undangan SCM",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Rapat/SCM",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "BA SCM",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "BA Hasil Test Case SCM",
+         "bentuk": ""
+        },
+        {
+         "kode": "e",
+         "desc": "Surat Peringatan",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "8",
+       "title": "Pemberian Kesempatan",
+       "bentuk": "",
+       "bobot": null,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Justifikasi/Analisis PPK",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Addendum kontrak (jumlah hari pemberian kesempatan dan denda)",
+         "bentuk": ""
+        },
+        {
+         "kode": "c",
+         "desc": "Perpanjangan Jaminan pelaksanaan",
+         "bentuk": ""
+        },
+        {
+         "kode": "d",
+         "desc": "Surat Pernyataan Kesanggupan Penyedia, Surat Pernyataan Penyedia Bersedia dikenakan Denda",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "9",
+       "title": "Keadaan Kahar",
+       "bentuk": "",
+       "bobot": null,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Pemberitahuan Terjadinya Keadaan Kahar",
+         "bentuk": ""
+        },
+        {
+         "kode": "b",
+         "desc": "Pernyataan pelaksanaan Kontrak untuk dihentikan atau dilanjutkan",
+         "bentuk": ""
+        }
+       ]
+      },
+      {
+       "no": "10",
+       "title": "Pemutusan Kontrak",
+       "bentuk": "",
+       "bobot": null,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Pemberitahuan Pemutusan Kontrak",
+         "bentuk": "Surat Pemberitahuan"
+        },
+        {
+         "kode": "b",
+         "desc": "Surat Penunjukan Pemenang Cadangan oleh Pokja Pemilihan (apabila diperlukan)",
+         "bentuk": "Surat Penunjukan"
+        }
+       ]
+      },
+      {
+       "no": "11",
+       "title": "Denda dan Ganti Rugi",
+       "bentuk": "",
+       "bobot": null,
+       "subs": []
+      }
+     ]
+    },
+    {
+     "kode": "D",
+     "title": "PENYELESAIAN PEKERJAAN",
+     "bobot": 0.1,
+     "items": [
+      {
+       "no": "1",
+       "title": "Serah Terima Akhir (FHO)",
+       "bentuk": "",
+       "bobot": 1.0,
+       "subs": [
+        {
+         "kode": "a",
+         "desc": "Surat Permohonan FHO",
+         "bentuk": "Surat Permohonan FHO dari Penyedia"
+        },
+        {
+         "kode": "b",
+         "desc": "BA Pemeriksaan",
+         "bentuk": "Berita Acara"
+        },
+        {
+         "kode": "c",
+         "desc": "Surat Pengembalian Jaminan Pemeliharaan",
+         "bentuk": "Surat Pengembalian"
+        },
+        {
+         "kode": "d",
+         "desc": "BA FHO",
+         "bentuk": "Berita Acara"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "paket": [
+  "Pamsimas Desa Talang Balai Baru I Kec. Tanjung Raja Kab. Ogan Ilir",
+  "Pamsimas Desa Tanjung Dayang Utara Kec. Indralaya Selatan Kab. Ogan Ilir",
+  "Pamsimas Desa Meranjat III Kec. Indralaya Selatan Kab. Ogan Ilir",
+  "Pamsimas Desa Temuan Jaya Kec. Muara Kelingi Kab. Musi Rawas",
+  "Pamsimas Desa Jaya Megang Sakti IV Kec. Megang Sakti Kab. Musi Rawas",
+  "Pamsimas Desa Sadar Karya Kec. Purwodadi Kab. Musi Rawas",
+  "Pamsimas Desa Rasuan Baru Kec. Medang Suku II Kab. OKU Timur",
+  "Pamsimas Desa Nikan Baru Kec. Medang Suku II Kab. OKU Timur",
+  "Pamsimas Desa Tanjung Mulya Baru Kec. Muay Madang Timur Kab. OKU Timur",
+  "Pamsimas Desa Kangkung Baru Kec. Semendawai Barat Kab. OKU Timur",
+  "Pamsimas Desa Suka Negeri Baru Kec. Semendawai Barat Kab. OKU Timur",
+  "Pamsimas Desa Lesung Batu Kec. Mulak Ulu Kab. Lahat",
+  "Pamsimas Desa Air Puar Batu Kec. Mulak Ulu Kab. Lahat",
+  "Pamsimas Desa Gelumbang Batu Kec. Kikim Timur Kab. Lahat"
+ ]
+};
+const LS_KEY = 'dsPamsimas2026_v1', LS_URL = 'dsPamsimas2026_url', LS_TKEY = 'dsPamsimas2026_key';
+const FOLDER = 'Daftar Simak PAMSIMAS 2026';
+
+const GS_CODE = `/** Daftar Simak PAMSIMAS 2026 — v3 (kata sandi tim + validasi)
+ *  Deploy: Web app · Execute as: Me · Who has access: Anyone
+ */
+const FOLDER_NAME = 'Daftar Simak PAMSIMAS 2026';
+const KATA_SANDI  = 'GANTI-INI';   // <<< ganti dengan kata sandi tim buatan sendiri
+const MAX_MB      = 20;
+
+function doPost(e) {
+  try {
+    const d = JSON.parse(e.postData.contents);
+    if (String(d.key || '') !== KATA_SANDI) return out_({ status:'unauthorized' });
+    if (!d.file) return out_({ status:'error', message:'File kosong' });
+    if (d.file.length * 0.75 > MAX_MB * 1024 * 1024)
+      return out_({ status:'error', message:'File melebihi ' + MAX_MB + ' MB' });
+    const root = getFolder_();
+    let target = root;
+    if (d.action === 'upload') {
+      target = getSub_(root, 'Lampiran - ' + aman_(d.desa || 'Umum'));
+    }
+    const blob = Utilities.newBlob(Utilities.base64Decode(d.file),
+      d.mimeType || 'application/octet-stream',
+      aman_(d.filename || ('File_' + new Date().getTime())));
+    const f = target.createFile(blob);
+    return out_({ status:'ok', name:f.getName(), url:f.getUrl(), id:f.getId() });
+  } catch (err) {
+    return out_({ status:'error', message:String(err) });
+  }
+}
+
+function doGet() {
+  const folder = getFolder_();
+  return ContentService.createTextOutput(
+    'Endpoint Daftar Simak PAMSIMAS 2026 v3 AKTIF ✅ (terkunci Kata Sandi Tim) · Folder: ' + folder.getName());
+}
+
+function aman_(s) {
+  return String(s).replace(/[^A-Za-z0-9 ._()-]/g, '-').slice(0, 120);
+}
+function getFolder_() {
+  const it = DriveApp.getFoldersByName(FOLDER_NAME);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+}
+function getSub_(parent, name) {
+  const it = parent.getFoldersByName(name);
+  return it.hasNext() ? it.next() : parent.createFolder(name);
+}
+function out_(o) {
+  return ContentService.createTextOutput(JSON.stringify(o))
+    .setMimeType(ContentService.MimeType.JSON);
+}`;
+
+/* ============ STATE ============ */
+let S = null, openSet = new Set(['info']);
+
+function blankState(){
+  const st = { tab: DATA.sheets[0].id, sheets: {} };
+  DATA.sheets.forEach(sh => {
+    const s = { info:{}, items:{} };
+    sh.info.forEach(f => { if(f.type!=='field') return;
+      s.info[f.key] = /tahun anggaran/i.test(f.label) ? '2026'
+                    : /^nilai kontrak/i.test(f.label) ? 'Rp 500.000.000' : '';
+    });
+    sh.sections.forEach(sec => sec.items.forEach(it => {
+      if(!('no' in it)) return;
+      const subs = {}; (it.subs||[]).forEach(sb => subs[sb.kode]=null);
+      s.items[sec.kode+'.'+it.no] = { t:null, d:null, ket:'', subs };
+    }));
+    st.sheets[sh.id]=s;
+  });
+  return st;
+}
+function safeGet(k){ try{ return localStorage.getItem(k); }catch(e){ return null; } }
+function safeSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
+function load(){
+  S = blankState();
+  const raw = safeGet(LS_KEY);
+  if(raw){ try{
+    const old = JSON.parse(raw);
+    if(old.tab) S.tab = old.tab;
+    DATA.sheets.forEach(sh=>{
+      const o = old.sheets && old.sheets[sh.id]; if(!o) return;
+      Object.keys(S.sheets[sh.id].info).forEach(k=>{ if(o.info && typeof o.info[k]==='string' && o.info[k]!=='') S.sheets[sh.id].info[k]=o.info[k]; });
+      Object.keys(S.sheets[sh.id].items).forEach(k=>{
+        const oi = o.items && o.items[k]; if(!oi) return;
+        const ni = S.sheets[sh.id].items[k];
+        ni.t=oi.t||null; ni.d=oi.d||null; ni.ket=oi.ket||'';
+        Object.keys(ni.subs).forEach(sk=>{ if(oi.subs && (oi.subs[sk]==='A'||oi.subs[sk]==='T')) ni.subs[sk]=oi.subs[sk]; });
+      });
+    });
+  }catch(e){} }
+}
+let storeTimer=null;
+function store(){ clearTimeout(storeTimer); storeTimer=setTimeout(()=>safeSet(LS_KEY, JSON.stringify(S)),300); }
+
+/* ============ HELPERS ============ */
+const $ = sel => document.querySelector(sel);
+const sheet = () => DATA.sheets.find(s=>s.id===S.tab);
+const st = () => S.sheets[S.tab];
+const esc = s => String(s??'').replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt2 = n => n.toLocaleString('id-ID',{minimumFractionDigits:2,maximumFractionDigits:2});
+const BULAN = ['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'];
+function tglIndo(iso){
+  if(!iso) { const d=new Date(); return d.getDate()+' '+BULAN[d.getMonth()]+' '+d.getFullYear(); }
+  const p = iso.split('-'); return (+p[2])+' '+BULAN[+p[1]-1]+' '+p[0];
+}
+function toast(msg, ms){ const t=$('#toast'); t.innerHTML=msg; t.classList.add('show');
+  clearTimeout(t._tm); t._tm=setTimeout(()=>t.classList.remove('show'), ms||3200); }
+function infoByLabel(re){
+  const f = sheet().info.find(f=>f.type==='field' && re.test(f.label));
+  return f ? (st().info[f.key]||'') : '';
+}
+function calc(){
+  const sh=sheet(), s=st();
+  let nilai=0, ada=0, tidak=0, scorable=0;
+  sh.sections.forEach(sec=>sec.items.forEach(it=>{
+    if(!('no' in it) || it.bobot==null) return;
+    scorable++;
+    const v=s.items[sec.kode+'.'+it.no];
+    if(v.d==='A') ada++; else if(v.d==='T') tidak++;
+    if(v.t==='M') nilai += sec.bobot*it.bobot*100;
+  }));
+  return { nilai, ada, tidak, scorable, belum: scorable-ada-tidak,
+           pct: scorable? Math.round(ada/scorable*100) : 0 };
+}
+
+/* ============ LAMPIRAN ============ */
+const DEFAULT_GAS_URL = '';
+const gasUrl = () => safeGet(LS_URL) || DEFAULT_GAS_URL;
+const teamKey = () => safeGet(LS_TKEY) || '';
+let KEY_ASKED = false;
+function askKey(){
+  if(KEY_ASKED) return; KEY_ASKED = true;
+  openModal();
+  toast('&#128273; Masukkan <b>Kata Sandi Tim</b> di kolom bawah (minta ke PPK), lalu coba lagi', 7000);
+  const k = $('#gasKey'); if(k) k.focus();
+}
+let DB = null, ATT = [], PENDING_KEY = null;
+
+function idbOpen(){ return new Promise(res=>{
+  if(typeof indexedDB==='undefined'){ res(null); return; }
+  try{
+    const rq = indexedDB.open('dsPamsimas', 1);
+    rq.onupgradeneeded = () => rq.result.createObjectStore('att', {keyPath:'id'});
+    rq.onsuccess = () => res(rq.result);
+    rq.onerror = () => res(null);
+  }catch(e){ res(null); }
+});}
+const MEMDB = new Map();
+function idbPut(a){ const rec = {...a}; delete rec._obj;
+  if(!DB){ MEMDB.set(a.id, rec); return Promise.resolve(); }
+  return new Promise((res)=>{ try{ const tx=DB.transaction('att','readwrite');
+    tx.objectStore('att').put(rec); tx.oncomplete=res; tx.onerror=res; }catch(e){ res(); } });
+}
+function idbDel(id){ if(!DB){ MEMDB.delete(id); return Promise.resolve(); }
+  return new Promise((res)=>{ try{ const tx=DB.transaction('att','readwrite');
+    tx.objectStore('att').delete(id); tx.oncomplete=res; tx.onerror=res; }catch(e){ res(); } });
+}
+function idbAll(){ if(!DB) return Promise.resolve([...MEMDB.values()]);
+  return new Promise((res)=>{ try{ const rq=DB.transaction('att').objectStore('att').getAll();
+    rq.onsuccess=()=>res(rq.result||[]); rq.onerror=()=>res([]); }catch(e){ res([]); } });
+}
+const attsFor = key => ATT.filter(a=>a.sheetId===S.tab && a.key===key);
+
+async function shrinkImage(file){
+  if(!/^image\//.test(file.type)) return file;
+  try{
+    if(typeof URL==='undefined' || !URL.createObjectURL || typeof document.createElement('canvas').getContext!=='function') return file;
+    const url = URL.createObjectURL(file);
+    const img = await new Promise((res,rej)=>{ const i=new Image(); i.onload=()=>res(i); i.onerror=rej; i.src=url; });
+    const MAX=1600, sc=Math.min(1, MAX/Math.max(img.width,img.height));
+    const cv=document.createElement('canvas');
+    cv.width=Math.max(1,Math.round(img.width*sc)); cv.height=Math.max(1,Math.round(img.height*sc));
+    cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);
+    const blob=await new Promise(res=>cv.toBlob(res,'image/jpeg',0.82));
+    URL.revokeObjectURL(url);
+    if(blob) return new File([blob], file.name.replace(/\.\w+$/,'')+'.jpg', {type:'image/jpeg'});
+  }catch(e){}
+  return file;
+}
+function b64FromBlob(blob){ return new Promise((res,rej)=>{
+  const r=new FileReader(); r.onload=()=>res(String(r.result).split(',')[1]);
+  r.onerror=rej; r.readAsDataURL(blob); });}
+function currentDesa(){
+  const src = infoByLabel(/^nama (kegiatan|paket)$/i) || infoByLabel(/^lokasi$/i);
+  const m = /Desa\s+(.+?)\s*(?:,|\sKec\.)/i.exec(src||'');
+  return m ? m[1] : 'Umum';
+}
+async function postGAS(url, payload){
+  payload.key = teamKey();
+  const body = JSON.stringify(payload);
+  const hdr = {'Content-Type':'text/plain;charset=utf-8'};
+  try{
+    const r = await fetch(url, {method:'POST', headers:hdr, body});
+    return await r.json();
+  }catch(e){
+    await fetch(url, {method:'POST', mode:'no-cors', headers:hdr, body});
+    return {status:'sent'};
+  }
+}
+async function handleNewFile(key, file){
+  if(file.size > 15*1024*1024){ toast('File terlalu besar (maks 15 MB): '+esc(file.name), 4200); return; }
+  const f = await shrinkImage(file);
+  const att = { id:'a'+Date.now()+Math.random().toString(36).slice(2,7), sheetId:S.tab, key,
+    name:f.name, type:f.type||'application/octet-stream', size:f.size, blob:f,
+    st:'pending', url:'', ts:Date.now() };
+  ATT.push(att); await idbPut(att); refreshAtt(key);
+  tryUpload(att);
+}
+async function tryUpload(att){
+  const url = gasUrl();
+  if(!url || typeof fetch==='undefined' || (typeof navigator!=='undefined' && navigator.onLine===false)){
+    att.st='pending'; refreshAtt(att.key); return;
+  }
+  att.st='sending'; refreshAtt(att.key);
+  try{
+    const b64 = await b64FromBlob(att.blob);
+    const j = await postGAS(url, { action:'upload', filename: att.key+' - '+att.name,
+      mimeType: att.type, file: b64, desa: currentDesa(), sheetTab: sheet().tab });
+    if(j && (j.status==='ok' || j.status==='sent')){ att.st='ok'; att.url=j.url||''; await idbPut(att); }
+    else if(j && j.status==='unauthorized'){ att.st='err'; askKey(); }
+    else att.st='err';
+  }catch(e){ att.st='err'; }
+  refreshAtt(att.key);
+}
+function attHtml(key){
+  const list = attsFor(key);
+  const dots = {pending:'\u23F3', sending:'\u2026', ok:'\u2713', err:'!'};
+  let th='';
+  list.forEach(a=>{
+    const isImg=/^image\//.test(a.type);
+    if(isImg && typeof URL!=='undefined' && URL.createObjectURL && !a._obj){
+      try{ a._obj = URL.createObjectURL(a.blob); }catch(e){}
+    }
+    const dot=`<button class="adot st-${a.st}" data-act="att-retry" data-id="${a.id}" title="Status: ${a.st} (ketuk untuk kirim ulang)">${dots[a.st]||''}</button>`;
+    const del=`<button class="adel" data-act="att-del" data-id="${a.id}" title="Hapus">&times;</button>`;
+    th += (isImg && a._obj)
+      ? `<div class="thumb" data-act="att-open" data-id="${a.id}" style="background-image:url('${a._obj}')">${dot}${del}</div>`
+      : `<div class="fchip" data-act="att-open" data-id="${a.id}"><span class="fname">${esc(a.name)}</span>${dot}${del}</div>`;
+  });
+  return `<div class="attrow"><span class="clab">Lampiran (${list.length})</span>
+    <button class="abtn" data-act="att-add" data-key="${key}">+ File</button>
+    <button class="abtn" data-act="att-cam" data-key="${key}">&#128247; Foto</button></div>` +
+    (th ? `<div class="thumbs">${th}</div>` : '');
+}
+function refreshAtt(key){
+  const w = document.querySelector(`[data-attwrap="${key}"]`);
+  if(w) w.innerHTML = attHtml(key);
+}
+
+/* ============ RENDER ============ */
+function render(){
+  $('#subline').textContent = sheet().title;
+  $('#tabs').innerHTML = DATA.sheets.map(sh=>
+    `<button class="tab ${sh.id===S.tab?'on':''}" data-act="tab" data-id="${sh.id}">${esc(sh.tab)}</button>`).join('');
+
+  const sh=sheet(), s=st();
+  let html = infoCard(sh,s);
+  sh.sections.forEach(sec=>{ html += sectionCard(sec,s); });
+  $('#content').innerHTML = html;
+  updateStats();
+}
+function infoCard(sh,s){
+  let fields='';
+  sh.info.forEach(f=>{
+    if(f.type==='group'){ fields+=`<div class="groupcap">${esc(f.label)}</div>`; return; }
+    const isDate=/tanggal/i.test(f.label), isLong=/lingkup/i.test(f.label);
+    const isPaket=/^nama (kegiatan|paket)$/i.test(f.label), isTahun=/tahun anggaran/i.test(f.label);
+    const raw=s.info[f.key]||'', v=esc(raw);
+    let ctl;
+    if(isPaket){
+      const opts = DATA.paket.map(p=>`<option value="${esc(p)}" ${p===raw?'selected':''}>${esc(p)}</option>`).join('');
+      const extra = raw && DATA.paket.indexOf(raw)<0 ? `<option value="${v}" selected>${v}</option>` : '';
+      ctl = `<select data-info="${f.key}"><option value="">&mdash; pilih paket PAMSIMAS &mdash;</option>${opts}${extra}</select>`;
+    } else if(isTahun){
+      ctl = `<input type="text" data-info="${f.key}" value="${v||'2026'}" readonly class="lock" title="Terkunci: TA 2026">`;
+    } else if(isDate){
+      ctl = `<input type="date" data-info="${f.key}" value="${v}">`;
+    } else {
+      ctl = `<input type="text" data-info="${f.key}" value="${v}" placeholder="&hellip;">`;
+    }
+    fields += `<div class="fld ${(isLong||isPaket)?'full':''}"><label>${esc(f.label)}${isTahun?' &#128274;':''}</label>${ctl}</div>`;
+  });
+  const open=openSet.has('info')?'open':'';
+  return `<div class="card ${open}" data-sec="info">
+    <button class="cardhead" data-act="fold" data-id="info">
+      <span class="badge">i</span><span class="cap">Identitas &amp; Data Pekerjaan</span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button><div class="cardbody"><div class="grid">${fields}</div></div></div>`;
+}
+function segBtn(key, field, val, cur, cls, label){
+  return `<button data-act="seg" data-key="${key}" data-field="${field}" data-val="${val}"
+    class="${cur===val?cls:''}">${label}</button>`;
+}
+function sectionCard(sec,s){
+  const items = sec.items.filter(it=>'no' in it);
+  const done = items.filter(it=>{ const v=s.items[sec.kode+'.'+it.no]; return v.d||v.t; }).length;
+  let rows='';
+  sec.items.forEach(it=>{
+    if(!('no' in it)){ rows+=`<div class="divider">${esc(it.title)}</div>`; return; }
+    const key=sec.kode+'.'+it.no, v=s.items[key];
+    const nil = (it.bobot!=null && v.t==='M') ? fmt2(sec.bobot*it.bobot*100) : (it.bobot!=null?'&ndash;':'');
+    let subsHtml='';
+    if(it.subs && it.subs.length){
+      const nAda=Object.values(v.subs).filter(x=>x==='A').length;
+      subsHtml = `<button class="subtgl" data-act="subs" data-key="${key}">
+          <span class="subarrow">&#9656;</span> Dokumen (<span data-subcount="${key}">${nAda}/${it.subs.length}</span>)
+        </button>
+        <div class="subwrap" data-subwrap="${key}">
+          <div class="sub" style="border-bottom:0;padding-bottom:2px">
+            <button class="allbtn" data-act="allsub" data-key="${key}">&#10003; semua ada</button></div>` +
+        it.subs.map(sb=>`<div class="sub"><span class="skode">${esc(sb.kode)}</span>
+          <span class="sdesc">${esc(sb.desc)}${sb.bentuk?`<small>${esc(sb.bentuk)}</small>`:''}</span>
+          <span class="seg">${segBtn(key,'sub:'+sb.kode,'A',v.subs[sb.kode],'ok','Ada')}${segBtn(key,'sub:'+sb.kode,'T',v.subs[sb.kode],'no','Tidak')}</span>
+        </div>`).join('') + `</div>`;
+    }
+    rows += `<div class="item">
+      <div class="itop"><span class="ino">${esc(it.no)}</span>
+        <span class="ttl">${esc(it.title)}${it.bentuk?`<small>${esc(it.bentuk)}</small>`:''}</span>
+        <span class="nilai" data-nilai="${key}">${nil}</span></div>
+      <div class="ctrl">
+        <span class="cgroup"><span class="clab">Tahapan</span>
+          <span class="seg">${segBtn(key,'t','M',v.t,'ok','Memadai')}${segBtn(key,'t','T',v.t,'no','Tidak')}</span></span>
+        <span class="cgroup"><span class="clab">Dokumen</span>
+          <span class="seg">${segBtn(key,'d','A',v.d,'ok','Ada')}${segBtn(key,'d','T',v.d,'no','Tidak')}</span></span>
+      </div>
+      ${subsHtml}
+      <div class="attblock" data-attwrap="${key}">${attHtml(key)}</div>
+      <div class="ket"><input type="text" data-ket="${key}" value="${esc(v.ket)}" placeholder="Keterangan&hellip;"></div>
+    </div>`;
+  });
+  const open=openSet.has(sec.kode)?'open':'';
+  return `<div class="card ${open}" data-sec="${sec.kode}">
+    <button class="cardhead" data-act="fold" data-id="${sec.kode}">
+      <span class="badge">${esc(sec.kode)}</span><span class="cap">${esc(sec.title)}</span>
+      <span class="bobot">${Math.round(sec.bobot*100)}%</span>
+      <span class="secprog" data-secprog="${sec.kode}">${done}/${items.length}</span>
+      <svg class="chev" width="16" height="16" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/></svg>
+    </button><div class="cardbody">${rows}</div></div>`;
+}
+function updateStats(){
+  const c = calc();
+  $('#pctNum').textContent = c.pct+'%';
+  const lv=$('#level'); lv.style.width=c.pct+'%'; lv.classList.toggle('zero', c.pct===0);
+  $('#cNilai').textContent = fmt2(c.nilai);
+  $('#cAda').textContent = c.ada; $('#cTidak').textContent = c.tidak; $('#cBelum').textContent = c.belum;
+}
+function updateSection(kode){
+  const sec = sheet().sections.find(x=>x.kode===kode); if(!sec) return;
+  const items = sec.items.filter(it=>'no' in it);
+  const done = items.filter(it=>{ const v=st().items[kode+'.'+it.no]; return v.d||v.t; }).length;
+  const el = document.querySelector(`[data-secprog="${kode}"]`); if(el) el.textContent = done+'/'+items.length;
+}
+
+/* ============ INTERAKSI ============ */
+document.addEventListener('click', e=>{
+  const b = e.target.closest('[data-act]'); if(!b) return;
+  const act=b.dataset.act;
+  if(act==='tab'){ S.tab=b.dataset.id; store(); openSet=new Set(['info']); render(); window.scrollTo({top:0}); }
+  if(act==='fold'){
+    const id=b.dataset.id, card=b.closest('.card');
+    card.classList.toggle('open');
+    card.classList.contains('open') ? openSet.add(id) : openSet.delete(id);
+  }
+  if(act==='subs'){
+    const w=document.querySelector(`[data-subwrap="${b.dataset.key}"]`);
+    w.classList.toggle('show');
+    b.querySelector('.subarrow').innerHTML = w.classList.contains('show')?'&#9662;':'&#9656;';
+  }
+  if(act==='seg'){
+    const key=b.dataset.key, field=b.dataset.field, val=b.dataset.val, v=st().items[key];
+    if(field==='t'||field==='d'){ v[field] = (v[field]===val? null : val); }
+    else if(field.startsWith('sub:')){ const sk=field.slice(4); v.subs[sk]=(v.subs[sk]===val?null:val); }
+    store(); refreshItem(key);
+  }
+  if(act==='att-add'){ PENDING_KEY=b.dataset.key; const i=$('#fileInp'); i.value=''; i.click(); }
+  if(act==='att-cam'){ PENDING_KEY=b.dataset.key; const i=$('#camInp'); i.value=''; i.click(); }
+  if(act==='att-retry'){
+    const a=ATT.find(x=>x.id===b.dataset.id);
+    if(a && a.st!=='ok' && a.st!=='sending') tryUpload(a);
+  }
+  if(act==='att-del'){
+    const a=ATT.find(x=>x.id===b.dataset.id); if(!a) return;
+    if(a._obj){ try{URL.revokeObjectURL(a._obj);}catch(e){} }
+    idbDel(a.id); ATT.splice(ATT.indexOf(a),1); refreshAtt(a.key);
+    toast(a.st==='ok' ? 'Dihapus dari daftar (file yang sudah di Drive tetap ada)' : 'Lampiran dihapus');
+  }
+  if(act==='att-open'){
+    const a=ATT.find(x=>x.id===b.dataset.id); if(!a) return;
+    if(a.url){ window.open(a.url,'_blank'); return; }
+    if(!a._obj && typeof URL!=='undefined' && URL.createObjectURL){ try{a._obj=URL.createObjectURL(a.blob);}catch(e){} }
+    if(a._obj) window.open(a._obj,'_blank');
+  }
+  if(act==='allsub'){
+    const key=b.dataset.key, v=st().items[key];
+    Object.keys(v.subs).forEach(k=>v.subs[k]='A');
+    if(!v.d) v.d='A';
+    store(); refreshItem(key, true);
+  }
+});
+function refreshItem(key, rerenderSubs){
+  const [kode,no]=key.split('.');
+  const sec=sheet().sections.find(x=>x.kode===kode);
+  const it=sec.items.find(x=>x.no===no);
+  const v=st().items[key];
+  // seg states
+  document.querySelectorAll(`[data-act="seg"][data-key="${key}"]`).forEach(btn=>{
+    const f=btn.dataset.field, val=btn.dataset.val;
+    let cur = (f==='t'||f==='d') ? v[f] : v.subs[f.slice(4)];
+    btn.classList.toggle('ok', cur===val && val!=='T');
+    btn.classList.toggle('no', cur===val && val==='T');
+  });
+  const nEl=document.querySelector(`[data-nilai="${key}"]`);
+  if(nEl) nEl.innerHTML = (it.bobot!=null && v.t==='M') ? fmt2(sec.bobot*it.bobot*100) : (it.bobot!=null?'&ndash;':'');
+  const cEl=document.querySelector(`[data-subcount="${key}"]`);
+  if(cEl) cEl.textContent = Object.values(v.subs).filter(x=>x==='A').length+'/'+Object.keys(v.subs).length;
+  updateSection(kode); updateStats();
+}
+document.addEventListener('change', e=>{
+  const t=e.target;
+  if(t.tagName==='SELECT' && t.dataset.info){
+    st().info[t.dataset.info]=t.value; store();
+    autofillLokasi(t.value);
+    render();
+  }
+});
+function autofillLokasi(paket){
+  const m = /^Pamsimas\s+Desa\s+(.+?)\s+Kec\.\s+(.+?)\s+Kab\.\s+(.+)$/i.exec(paket||'');
+  if(!m) return;
+  const lok = sheet().info.find(f=>f.type==='field' && /^lokasi$/i.test(f.label));
+  if(!lok) return;
+  if((st().info[lok.key]||'').trim()!=='') return;
+  st().info[lok.key] = `Desa ${m[1]}, Kec. ${m[2]}, Kab. ${m[3]}`;
+  store();
+}
+async function onFiles(e){
+  if(!PENDING_KEY) return;
+  const files=[...(e.target.files||[])];
+  for(const f of files) await handleNewFile(PENDING_KEY, f);
+  e.target.value='';
+}
+$('#fileInp').addEventListener('change', onFiles);
+$('#camInp').addEventListener('change', onFiles);
+
+document.addEventListener('input', e=>{
+  const t=e.target;
+  if(t.dataset.info!==undefined && t.dataset.info!==null && t.dataset.info!==''){ st().info[t.dataset.info]=t.value; store(); }
+  if(t.dataset.ket){ st().items[t.dataset.ket].ket=t.value; store(); }
+  if(t.id==='gasUrl'){ /* disimpan via tombol */ }
+});
+
+/* ============ EXPORT EXCEL ============ */
+function buildRows(){
+  const sh=sheet(), s=st(), c=calc();
+  const rows=[[sh.title],[sh.subtitle],[sh.dasar],[]];
+  sh.info.forEach(f=>{
+    if(f.type==='group'){ rows.push([f.label]); return; }
+    let v=s.info[f.key]||'';
+    if(/tanggal/i.test(f.label) && v) v=tglIndo(v);
+    rows.push(['', f.label, v]);
+  });
+  rows.push([]);
+  rows.push(['No.','Tahapan / Uraian','Bentuk Dokumen','Bobot','Memadai','Tidak','Ada','Tidak','Nilai','Keterangan']);
+  sh.sections.forEach(sec=>{
+    rows.push([sec.kode, sec.title, '', sec.bobot]);
+    sec.items.forEach(it=>{
+      if(!('no' in it)){ rows.push(['', it.title]); return; }
+      const v=s.items[sec.kode+'.'+it.no];
+      const nilai = (it.bobot!=null && v.t==='M') ? +(sec.bobot*it.bobot*100).toFixed(2) : '';
+      rows.push([it.no, it.title, it.bentuk||'', it.bobot??'',
+        v.t==='M'?'✓':'', v.t==='T'?'✓':'', v.d==='A'?'✓':'', v.d==='T'?'✓':'', nilai, v.ket||'']);
+      (it.subs||[]).forEach(sb=>{
+        rows.push(['', '   '+sb.kode+'. '+sb.desc, sb.bentuk||'', '', '', '',
+          v.subs[sb.kode]==='A'?'✓':'', v.subs[sb.kode]==='T'?'✓':'', '', '']);
+      });
+    });
+  });
+  rows.push([]);
+  rows.push(['','REKAPITULASI DOKUMEN']);
+  rows.push(['','Jumlah item tahapan','','','','','','', c.scorable]);
+  rows.push(['','Ada','','','','','','', c.ada]);
+  rows.push(['','Tidak','','','','','','', c.tidak]);
+  rows.push(['','NILAI','','','','','','', +c.nilai.toFixed(2)]);
+  rows.push(['','Kelengkapan dokumen administrasi (%)','','','','','','', c.pct]);
+  rows.push([]);
+  const tgl = infoByLabel(/tanggal pemeriksaan/i);
+  rows.push(['','Diverifikasi pada tanggal '+tglIndo(tgl)+' oleh:']);
+  rows.push([]);
+  rows.push(['','PPK / Tim PPK','','','','','Anggota Pokja Kepatuhan Intern UKI Balai']);
+  rows.push([]); rows.push([]); rows.push([]);
+  rows.push(['','Nama : '+(infoByLabel(/^PPK$/i)||''),'','','','','Nama :']);
+  rows.push(['','NIP  : '+(infoByLabel(/^NIP$/i)||''),'','','','','NIP  :']);
+  rows.push([]);
+  rows.push(['','','','Mengetahui,']);
+  rows.push(['','','','Ketua Pokja Kepatuhan Intern UKI Balai / Kepala Seksi Pelaksanaan Wilayah']);
+  rows.push([]); rows.push([]); rows.push([]);
+  rows.push(['','','','Nama :']);
+  rows.push(['','','','NIP  :']);
+  const atts = ATT.filter(a=>a.sheetId===S.tab);
+  if(atts.length){
+    rows.push([]);
+    rows.push(['','DAFTAR LAMPIRAN']);
+    rows.push(['No.','Item','Nama File','','','','','','','Link Google Drive']);
+    atts.forEach((a,i)=> rows.push([i+1, a.key, a.name, '','','','','','',
+      a.st==='ok' ? (a.url||'terkirim') : '(belum terkirim)']));
+  }
+  return rows;
+}
+function buildWb(){
+  const ws = XLSX.utils.aoa_to_sheet(buildRows());
+  ws['!cols']=[{wch:5},{wch:56},{wch:30},{wch:7},{wch:9},{wch:7},{wch:7},{wch:7},{wch:8},{wch:26}];
+  const wb = XLSX.utils.book_new();
+  XLSX.utils.book_append_sheet(wb, ws, sheet().id==='swakelola'?'DAFTAR SIMAK':'DAFTAR SIMAK PENDAMPING FM-AAK');
+  return wb;
+}
+function fileName(){
+  const src = infoByLabel(/^nama (kegiatan|paket)$/i) || infoByLabel(/^lokasi$/i) || 'Lokasi';
+  const m = /Desa\s+(.+?)\s*(?:,|\sKec\.)/i.exec(src);
+  const slug = (m?m[1]:src).replace(/[^\w\- ]+/g,'').trim().replace(/\s+/g,'-').slice(0,40) || 'Lokasi';
+  const d=new Date(), p=n=>String(n).padStart(2,'0');
+  const stamp=`${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}_${p(d.getHours())}${p(d.getMinutes())}`;
+  const jenis = sheet().id==='swakelola' ? 'Swakelola' : 'Pendamping_FM-AAK';
+  return `Daftar_Simak_${jenis}_${slug}_${stamp}.xlsx`;
+}
+$('#btnXlsx').addEventListener('click', ()=>{
+  XLSX.writeFile(buildWb(), fileName());
+  toast('&#11015; Excel terdownload');
+});
+
+/* ============ SIMPAN KE DRIVE ============ */
+$('#btnDrive').addEventListener('click', async ()=>{
+  const url = gasUrl() || $('#gasUrl').value.trim();
+  if(!url){ openModal(); toast('Setup Google Drive dulu sekali &mdash; ikuti 3 langkah &#9881;'); return; }
+  const btn=$('#btnDrive'); btn.disabled=true;
+  const pend = ATT.filter(a=>a.sheetId===S.tab && a.st!=='ok');
+  for(let i=0;i<pend.length;i++){
+    btn.textContent = `Lampiran ${i+1}/${pend.length}\u2026`;
+    await tryUpload(pend[i]);
+  }
+  const gagal = pend.filter(a=>a.st!=='ok').length;
+  btn.textContent = 'Mengirim laporan\u2026';
+  try{
+    const b64 = XLSX.write(buildWb(), {bookType:'xlsx', type:'base64'});
+    const j = await postGAS(url, { filename:fileName(),
+      mimeType:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet', file:b64 });
+    if(j && j.status==='unauthorized'){ askKey(); }
+    else if(j && j.status==='error'){ toast('&#9888; Drive menolak: '+esc(j.message||''), 7000); }
+    else if(j && j.status==='sent'){
+      toast('&#128228; Terkirim <b>tanpa konfirmasi</b> &mdash; cek folder Drive sekarang. Kalau kosong, buka &#9881; lalu jalankan <b>Tes koneksi</b>.', 8000);
+    }
+    else{
+      const nOk = ATT.filter(a=>a.sheetId===S.tab && a.st==='ok').length;
+      toast('&#9989; Laporan'+(nOk?' + '+nOk+' lampiran':'')+' terkirim ke folder <b>'+FOLDER+'</b>'
+        + (gagal? ' &middot; '+gagal+' lampiran gagal &mdash; ketuk titik merahnya untuk kirim ulang' : ''), 5200);
+    }
+  }catch(err){
+    toast('&#9888; Gagal kirim. Buka file ini langsung di Chrome/Safari (bukan di dalam Claude), lalu coba lagi.', 5200);
+  }
+  btn.disabled=false; btn.innerHTML='&#128190; Simpan ke Drive';
+});
+
+/* ============ PRINT / PDF ============ */
+$('#btnPdf').addEventListener('click', ()=>{
+  const sh=sheet(), s=st(), c=calc();
+  let info='';
+  sh.info.forEach(f=>{ if(f.type==='field'){ let v=s.info[f.key]||'';
+    if(/tanggal/i.test(f.label)&&v) v=tglIndo(v);
+    info+=`<tr><td style="width:32%">${esc(f.label)}</td><td>${esc(v)}</td></tr>`; }});
+  let rows='';
+  sh.sections.forEach(sec=>{
+    rows+=`<tr class="psec"><td>${sec.kode}</td><td colspan="2">${esc(sec.title)}</td><td>${sec.bobot}</td><td colspan="5"></td><td></td></tr>`;
+    sec.items.forEach(it=>{
+      if(!('no' in it)){ rows+=`<tr class="psec"><td></td><td colspan="9">${esc(it.title)}</td></tr>`; return; }
+      const v=s.items[sec.kode+'.'+it.no];
+      const nilai=(it.bobot!=null&&v.t==='M')?fmt2(sec.bobot*it.bobot*100):'';
+      rows+=`<tr><td>${it.no}</td><td>${esc(it.title)}</td><td>${esc(it.bentuk||'')}</td><td>${it.bobot??''}</td>
+        <td>${v.t==='M'?'✓':''}</td><td>${v.t==='T'?'✓':''}</td><td>${v.d==='A'?'✓':''}</td><td>${v.d==='T'?'✓':''}</td>
+        <td>${nilai}</td><td>${esc(v.ket||'')}</td></tr>`;
+      (it.subs||[]).forEach(sb=>{
+        rows+=`<tr><td></td><td style="padding-left:14px">${esc(sb.kode)}. ${esc(sb.desc)}</td><td>${esc(sb.bentuk||'')}</td><td></td>
+          <td></td><td></td><td>${v.subs[sb.kode]==='A'?'✓':''}</td><td>${v.subs[sb.kode]==='T'?'✓':''}</td><td></td><td></td></tr>`;
+      });
+    });
+  });
+  const tgl=infoByLabel(/tanggal pemeriksaan/i);
+  $('#printArea').innerHTML = `
+    <h1>${esc(sh.title)}</h1>
+    <div>${esc(sh.subtitle)}</div><div style="font-size:9px;color:#444">${esc(sh.dasar)}</div>
+    <table>${info}</table>
+    <table><tr><th style="width:4%">No.</th><th>Tahapan / Uraian</th><th style="width:16%">Bentuk Dokumen</th><th style="width:5%">Bobot</th>
+      <th style="width:6%">Memadai</th><th style="width:5%">Tidak</th><th style="width:5%">Ada</th><th style="width:5%">Tidak</th>
+      <th style="width:6%">Nilai</th><th style="width:14%">Ket.</th></tr>${rows}
+      <tr class="psec"><td colspan="8">REKAP &mdash; Item: ${c.scorable} &middot; Ada: ${c.ada} &middot; Tidak: ${c.tidak}</td>
+      <td colspan="2">NILAI: ${fmt2(c.nilai)} &middot; ${c.pct}%</td></tr></table>
+    <table style="margin-top:14px"><tr>
+      <td style="width:40%;height:86px;vertical-align:bottom">Diverifikasi tanggal ${tglIndo(tgl)}<br><br><br><br>
+        PPK / Tim PPK<br><b>${esc(infoByLabel(/^PPK$/i))}</b><br>NIP. ${esc(infoByLabel(/^NIP$/i))}</td>
+      <td style="width:30%;vertical-align:bottom"><br><br><br><br>Anggota Pokja Kepatuhan Intern UKI Balai<br>Nama:<br>NIP.</td>
+      <td style="vertical-align:bottom">Mengetahui,<br>Ketua Pokja Kepatuhan Intern UKI Balai /<br>Kepala Seksi Pelaksanaan Wilayah<br><br><br>Nama:<br>NIP.</td>
+    </tr></table>`;
+  window.print();
+});
+
+/* ============ MODAL SETUP ============ */
+function openModal(){ $('#modal').classList.add('show'); $('#gasUrl').value = safeGet(LS_URL)||'';
+  const k=$('#gasKey'); if(k) k.value = teamKey(); }
+$('#btnSet').addEventListener('click', openModal);
+$('#btnClose').addEventListener('click', ()=>$('#modal').classList.remove('show'));
+$('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') $('#modal').classList.remove('show'); });
+$('#gsCode').textContent = GS_CODE;
+$('#btnCopyGs').addEventListener('click', ()=>copyText(GS_CODE,'Kode tersalin &mdash; paste di script.google.com'));
+$('#btnSaveUrl').addEventListener('click', ()=>{
+  const u = $('#gasUrl').value.trim(), k = $('#gasKey').value.trim();
+  if(u && !/^https:\/\/script\.google\.com\/.+\/exec/.test(u)){
+    toast('URL harus dari script.google.com dan berakhiran /exec'); return;
+  }
+  if(u) safeSet(LS_URL, u);
+  safeSet(LS_TKEY, k);
+  KEY_ASKED = false;
+  if(!gasUrl()){ toast('URL belum diisi'); return; }
+  toast('&#9989; Tersimpan &mdash; siap Simpan ke Drive');
+  $('#modal').classList.remove('show');
+});
+$('#btnTest').addEventListener('click', async ()=>{
+  const u = $('#gasUrl').value.trim() || gasUrl();
+  if(!u){ toast('Tempel URL dulu'); return; }
+  toast('Menguji koneksi\u2026');
+  try{
+    const r = await fetch(u);
+    const t = await r.text();
+    if(/AKTIF/.test(t)) toast('&#9989; KONEKSI OK &mdash; '+esc(t.slice(0,90)), 7000);
+    else if(/<html|accounts\.google/i.test(t)) toast('&#9888; URL minta login Google. Perbaiki deploy: <b>Who has access = Anyone</b> (bukan "Anyone with Google account"), lalu deploy versi baru.', 9000);
+    else toast('Respons: '+esc(t.slice(0,100)), 7000);
+  }catch(e){
+    toast('&#10060; Tidak bisa terhubung dari sini. Kalau ini dibuka di dalam Claude / pratinjau, unduh dulu filenya dan buka langsung di Chrome atau Safari. Membuka URL di tab baru untuk cek manual\u2026', 9000);
+    try{ window.open(u,'_blank'); }catch(err){}
+  }
+});
+function copyText(txt,msg){
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(txt).then(()=>toast(msg)).catch(()=>fallbackCopy(txt,msg));
+  } else fallbackCopy(txt,msg);
+}
+function fallbackCopy(txt,msg){
+  const ta=document.createElement('textarea'); ta.value=txt; document.body.appendChild(ta);
+  ta.select(); try{ document.execCommand('copy'); toast(msg);}catch(e){ toast('Salin manual dari kotak kode ya'); }
+  ta.remove();
+}
+
+/* ============ INIT ============ */
+(async ()=>{
+  load();
+  DB = await idbOpen();
+  ATT = await idbAll();
+  render();
+  if(!gasUrl()) toast('Koneksi Drive <b>belum tersimpan di perangkat ini</b> &mdash; buka &#9881; untuk mengatur / tempel URL', 6000);
+})();
+</script>
+</body>
+</html>
